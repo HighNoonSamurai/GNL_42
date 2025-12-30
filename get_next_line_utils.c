@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: baorabi <baraa.orabi@learner.42.tech>      +#+  +:+       +#+        */
+/*   By: baorabi <yasuo5109@gmail.com>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/16 21:10:21 by baorabi           #+#    #+#             */
-/*   Updated: 2025/12/16 21:17:15 by baorabi          ###   ########.fr       */
+/*   Updated: 2025/12/30 12:26:12 by baorabi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,16 +15,15 @@
 size_t	ft_strlen(const char *str)
 {
 	size_t	i;
-	size_t	count;
 
+	if (!str)
+		return (0);
 	i = 0;
-	count = 0;
 	while (str[i])
 	{
 		i++;
-		count++;
 	}
-	return (count);
+	return (i);
 }
 
 char	*ft_strjoin(char const *s1, char const *s2)
@@ -33,6 +32,10 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	int		i;
 	int		j;
 
+	if (s1 == NULL)
+		return (ft_strdup(s2));
+	if (s2 == NULL)
+		return (ft_strdup(s1));
 	newstr = malloc (sizeof(char) * (ft_strlen(s1) + ft_strlen(s2) + 1));
 	if (!newstr)
 		return (NULL);
@@ -94,6 +97,8 @@ char	*ft_strdup(const char *s1)
 	unsigned char	*dst;
 	unsigned int	i;
 
+	if (s1 == NULL)
+		return (NULL);
 	i = 0;
 	dst = (unsigned char *) malloc(ft_strlen(s1) + 1);
 	if (!dst)
